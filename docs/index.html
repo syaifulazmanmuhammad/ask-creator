@@ -1,0 +1,27 @@
+<!doctype html><html lang="ms"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>ASK Creator</title><link rel="icon" href="192.png">
+<style>
+*{box-sizing:border-box}body{background:#f7f7ee;color:#103f36;font:16px/1.5 system-ui;margin:0 auto;max-width:630px;padding:18px}header{display:flex;gap:10px;align-items:center;font-weight:700}img{width:44px;border-radius:13px}button,a{color:#103f36;background:#e0eba1;font:inherit;font-weight:600;border:none;border-radius:12px;cursor:pointer;padding:11px}button{margin-left:auto}h1{font:normal 38px/1.05 Georgia;letter-spacing:-1px}section{border-radius:22px;background:white;padding:20px;margin:18px 0}a{display:block;text-align:center;background:#103f36;color:white;text-decoration:none}li{margin-bottom:16px}ol{padding-left:20px}footer{font-size:12px;text-align:center}small{display:block;margin:12px 0;color:#425c50}h2{font-size:20px;margin:0}
+</style><header><img alt="" src="192.png">ASK Creator<button id="lang">English</button></header>
+<main><h1 id="headline"></h1><p id="desc"></p><section><h2 id="start"></h2><ol id="steps"></ol>
+<a id="go" aria-disabled="true" rel="noreferrer"></a><small id="cost"></small></section><section><h2 id="edit"></h2><ol id="more"></ol></section></main>
+<footer>Powered by ASK Environment, an initiative by Alumacare.</footer>
+<script>
+let en=false
+const el=k=>document.getElementById(k)
+function draw(){
+document.documentElement.lang=en?'en':'ms'
+function put(id,ms,eng){el(id).textContent=en?eng:ms}
+put('lang','English','BM')
+put('headline','Kedai anda, satu pautan.','Your store, one link.')
+put('desc','Kumpulkan produk Shopee, TikTok Shop dan video ulasan anda. Anda miliki projek dan katalog sendiri.','Bring Shopee, TikTok Shop and your reviews together. You own your project and catalogue.')
+put('start','01 · Cipta kedai baharu','01 · Create a new store')
+function list(id,ms,eng){el(id).innerHTML=(en?eng:ms).map(x=>'<li>'+x+'</li>').join('')}
+list('steps',['Gunakan akaun GitHub dan Netlify anda. Pilih projek baharu dalam pasukan sendiri.','Benarkan Netlify menyalin templat dari GitHub. Semak akses, nama projek dan pelan sebelum mengesahkan deploy.','Selepas siap, simpan URL kedai. Katalog contoh tiada pautan aktif.'],['Use your own GitHub and Netlify accounts. Choose a new project in your team.','Authorize Netlify to copy the GitHub template. Check access, project name and plan before deploying.','Keep the shop URL. Sample products have no active links.'])
+put('go','Bina di Netlify →','Deploy to Netlify →')
+put('cost','Semak baki kredit pasukan dahulu. Deploy, trafik dan Functions menggunakan kredit. Tiada MCP diperlukan.','Check team credits first. Deploys, traffic and Functions consume credits. No MCP required.')
+list('more',['Dalam projek Netlify, aktifkan Identity. Pilih Invite only dan jemput e-mel sendiri.','Buka jemputan dan cipta kata laluan. Salin ID pengguna sendiri daripada Studio. Dalam Environment variables, tambah ASK_OWNER_ID dengan ID itu. Deploy semula untuk mengaktifkannya.','Kembali ke Studio dan tekan Cuba lagi. Sunting profil serta produk atau pilih bantuan AI untuk import JSON.','Simpan draf, semak pratonton dan sahkan penerbitan. Kongsi URL kedai awam tanpa #studio. Untuk aplikasi iPhone, buka Studio dalam Safari → Kongsi → Tambah ke Skrin Utama.'],['Enable Identity in your new Netlify project. Choose Invite only and invite yourself.','Open your invitation, set a password and copy your own user ID from Studio. Add ASK_OWNER_ID in Environment variables with that ID. Redeploy to activate it.','Return to Studio and select Retry. Edit profile and products or choose AI help to import JSON.','Save, preview and confirm publication. Share the public store URL without #studio. On iPhone, open Studio in Safari → Share → Add to Home Screen.'])
+put('edit','02 · Aktifkan Studio','02 · Activate Studio')
+if(!el('go').hasAttribute('href'))put('go','Pendaftaran belum dibuka','Onboarding not yet available')
+}
+el('lang').onclick=()=>{en=!en;draw()};draw()
+</script></html>
