@@ -1,0 +1,7 @@
+[build]
+ command = "node --test && node build.mjs"
+ publish = "dist"
+[build.environment]
+ NODE_VERSION = "24"
+[functions]
+ node_bundler = "esbuild"

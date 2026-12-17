@@ -1,0 +1,6 @@
+node_modules/
+pilot/
+dist/
+evidence/
+.env*
+.netlify/
